@@ -6,13 +6,13 @@
 
 BOARD_VENDOR := xiaomi
 
-DEVICE_PATH := device/xiaomi/blossom
+DEVICE_PATH := device/xiaomi/garden
 
 # APEX
 DEXPREOPT_GENERATE_APEX_IMAGE := true
 
 # OTA
-TARGET_OTA_ASSERT_DEVICE := dandelion,angelica,angelican,cattail,angelicain,blossom
+TARGET_OTA_ASSERT_DEVICE := dandelion,angelica,angelican,cattail,angelicain,garden
 
 # Build
 BUILD_BROKEN_DUP_RULES := true
@@ -44,7 +44,7 @@ ART_BUILD_HOST_DEBUG := false
 
 # Platform
 TARGET_BOARD_PLATFORM := mt6765
-TARGET_BOOTLOADER_BOARD_NAME := blossom
+TARGET_BOOTLOADER_BOARD_NAME := garden
 
 BOARD_HAS_MTK_HARDWARE := true
 BOARD_HAVE_MTK_FM := true
@@ -54,11 +54,11 @@ TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):libinit_xiaomi_blossom
-TARGET_RECOVERY_DEVICE_MODULES := libinit_xiaomi_blossom
+TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):libinit_xiaomi_garden
+TARGET_RECOVERY_DEVICE_MODULES := libinit_xiaomi_garden
 
 # Kernel
-TARGET_KERNEL_CONFIG := blossom_defconfig # no file, only make build system happy
+TARGET_KERNEL_CONFIG := garden_defconfig # no file, only make build system happy
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)-kernel/kernel # automatically copied
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)-kernel/dtb.img # for mkbootimg only
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)-kernel/dtbo.img # automatically copied
@@ -192,4 +192,4 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
 # Inherit the proprietary files
-include vendor/xiaomi/blossom/BoardConfigVendor.mk
+include vendor/xiaomi/garden/BoardConfigVendor.mk
